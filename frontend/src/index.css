@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.soft-shadow {
+  box-shadow:
+    0 4px 20px -2px rgba(15, 23, 42, 0.03),
+    0 2px 8px -1px rgba(15, 23, 42, 0.02);
+}
+
+.soft-shadow-hover:hover {
+  box-shadow:
+    0 10px 25px -4px rgba(15, 23, 42, 0.05),
+    0 4px 12px -2px rgba(15, 23, 42, 0.03);
+}
+
+.confidence-indicator {
+  width: 4px;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.06), transparent 42%),
+    radial-gradient(circle at bottom left, rgba(5, 150, 105, 0.06), transparent 42%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.animate-fade-in {
+  animation: cs-rise-in 0.65s ease-out forwards;
+}
+
+@keyframes cs-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition {
+  background-color: #f8fafc;
+}
+
+::view-transition-old(trust-banner),
+::view-transition-new(trust-banner),
+::view-transition-old(app-header),
+::view-transition-new(app-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(main-content) {
+  animation: 0.22s ease-out both cs-fade-out;
+}
+
+::view-transition-new(main-content) {
+  animation: 0.22s ease-in 0.06s both cs-fade-in;
+}
+
+@keyframes cs-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cs-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

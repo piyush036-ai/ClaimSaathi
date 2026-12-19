@@ -1,0 +1,52 @@
+{
+  "description": "Standalone fictional test claims for ClaimSaathi evaluation (never wired into app).",
+  "clean_claim_folder": "test_fixtures/clean_claim",
+  "error_claim_folder": "test_fixtures/error_claim",
+  "planted_errors_in_error_claim": [
+    {
+      "id": "ERR-1",
+      "check": "name_mismatch",
+      "detail": "04_hospital_final_bill.pdf has Patient Name 'Meena Sharma' vs 'Meera Deshmukh' on Policy/Discharge/Prescription."
+    },
+    {
+      "id": "ERR-2",
+      "check": "date_mismatch",
+      "detail": "04_hospital_final_bill.pdf has Discharge Date '2026-10-10' vs '2026-10-08' on 02_discharge_summary.pdf."
+    },
+    {
+      "id": "ERR-3",
+      "check": "item_sum_mismatch",
+      "detail": "04_hospital_final_bill.pdf line items sum to INR 25,800.00 (22500+1200+1200+900), while Total Bill Amount is INR 28,800.00."
+    },
+    {
+      "id": "ERR-4",
+      "check": "possible_double_billing",
+      "detail": "04_hospital_final_bill.pdf bills 'Chest X-Ray PA View (2026-10-06)' for INR 1,200.00 twice."
+    },
+    {
+      "id": "ERR-5",
+      "check": "unprescribed_medicine",
+      "detail": "05_pharmacy_bill.pdf bills 'Cap Rosuvastatin 20mg' (INR 690.00) with no matching prescription."
+    },
+    {
+      "id": "ERR-6",
+      "check": "fuzzy_medicine_near_match",
+      "detail": "05_pharmacy_bill.pdf bills 'Tab Cetrizine 10mg' vs prescribed 'Tab Cetirizine 10mg' (near match -> 'Please check', never auto-confirmed)."
+    },
+    {
+      "id": "ERR-7",
+      "check": "pharmacy_bill_without_receipt",
+      "detail": "05_pharmacy_bill.pdf (Bill LCP-8820) has no corresponding payment receipt uploaded."
+    },
+    {
+      "id": "ERR-8",
+      "check": "missing_required_document",
+      "detail": "No payment receipt uploaded for Hospital Final Bill LMH-2026-9981."
+    },
+    {
+      "id": "ERR-9",
+      "check": "policy_clause_flags",
+      "detail": "Deluxe Room Rent INR 7,500/day exceeds Clause 4.1 cap (INR 4,000/day, Page 2) and Nitrile Examination Gloves (INR 900) hit Clause 6.3 exclusion (Page 2)."
+    }
+  ]
+}
